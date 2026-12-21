@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universidad Autónoma | Marketing Intelligence</title>
+<meta name="description" content="Dashboard de auditoría de campañas Meta Ads — Universidad Autónoma de Colombia, 1 al 21 de diciembre de 2026.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#17233b;--muted:#71809a;--line:#e6ebf2;--navy:#14284b;--blue:#3867e8;--teal:#12a594;--amber:#e7a33e;--red:#d65c69;--shadow:0 8px 28px rgba(24,43,78,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#102447,#1c3e70);color:#fff;padding:30px max(22px,calc((100vw - 1380px)/2))}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;color:#a9c4f6;font-weight:700}h1{font-size:clamp(24px,3vw,34px);margin:7px 0 4px}.sub{color:#d4def0}.period{border:1px solid #59739b;border-radius:12px;padding:10px 14px;color:#e5edfb}
+main{max-width:1380px;margin:24px auto;padding:0 22px 48px}.section-title{font-size:17px;margin:26px 0 13px}.grid{display:grid;gap:15px}.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.kpi-label{color:var(--muted);font-size:12px;font-weight:600}.kpi-value{font-size:clamp(21px,2.1vw,29px);font-weight:750;letter-spacing:-.04em;margin:7px 0 3px}.kpi-note{color:var(--muted);font-size:11px}.blue{color:var(--blue)}.teal{color:var(--teal)}.amber{color:#b87918}
+.charts{grid-template-columns:1.1fr 1fr}.chartbox{height:310px;position:relative}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:650;background:#fafbfd;position:sticky;top:0}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:650}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2ff;color:#3156b6;font-size:11px;font-weight:700}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}input,select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;color:var(--ink);font:inherit}
+.cols{grid-template-columns:1fr 1fr}.insight{border-left:3px solid var(--blue);padding:2px 0 2px 13px;margin:12px 0}.insight strong{display:block;margin-bottom:3px}.muted{color:var(--muted)}.tag-good{color:#078775}.tag-warn{color:#b87918}.tag-bad{color:#c34b5c}.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.matrix .card{box-shadow:none}.matrix h3{font-size:13px;margin:0 0 8px}.matrix ul{margin:0;padding-left:18px;color:#56647b;font-size:12px}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.roadmap h3{margin:0 0 8px;font-size:14px}.roadmap ul{margin:0;padding-left:18px;color:#59677d;font-size:12px}.foot{margin-top:22px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.charts,.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.roadmap,.matrix{grid-template-columns:1fr}.chartbox{height:270px}main{padding-left:14px;padding-right:14px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="eyebrow">Marketing intelligence · Auditoría de pauta</div><h1>Universidad Autónoma de Colombia</h1><div class="sub">Rendimiento de campañas de generación de clientes potenciales · Meta Ads</div></div><div class="period">Periodo analizado<br><strong>1 — 21 diciembre 2026</strong></div></div></header>
+<main>
+<div class="grid kpis">
+<div class="card"><div class="kpi-label">Inversión total</div><div class="kpi-value">$5.892.468</div><div class="kpi-note">COP · gasto reportado</div></div>
+<div class="card"><div class="kpi-label">Leads de formulario</div><div class="kpi-value blue">558</div><div class="kpi-note">Resultados reportados</div></div>
+<div class="card"><div class="kpi-label">Costo por lead</div><div class="kpi-value teal">$10.560</div><div class="kpi-note">Promedio ponderado</div></div>
+<div class="card"><div class="kpi-label">Impresiones</div><div class="kpi-value">447.516</div><div class="kpi-note">Exposiciones acumuladas</div></div>
+<div class="card"><div class="kpi-label">Clics en enlace</div><div class="kpi-value">3.390</div><div class="kpi-note">Clics reportados</div></div>
+<div class="card"><div class="kpi-label">CTR de enlace</div><div class="kpi-value amber">0,76%</div><div class="kpi-note">Clics enlace / impresiones</div></div>
+</div>
+<h2 class="section-title">Rendimiento por programa</h2>
+<div class="grid charts">
+<div class="card"><h3>Leads generados</h3><div class="chartbox"><canvas id="leadsChart"></canvas></div></div>
+<div class="card"><h3>Costo por lead (COP)</h3><div class="chartbox"><canvas id="cplChart"></canvas></div></div>
+</div>
+<h2 class="section-title">Detalle de campañas</h2>
+<div class="card"><div class="filters"><input id="search" placeholder="Buscar programa…" aria-label="Buscar programa"><select id="sort"><option value="leads">Ordenar: más leads</option><option value="cpl">Menor CPL</option><option value="spend">Mayor inversión</option><option value="clicks">Más clics</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Programa / campaña</th><th>Leads</th><th>Inversión</th><th>CPL</th><th>Impresiones</th><th>Frecuencia</th><th>Clics enlace</th><th>CPC enlace</th></tr></thead><tbody id="campaignRows"></tbody></table></div></div>
+<h2 class="section-title">Lectura ejecutiva</h2>
+<div class="grid cols">
+<div class="card">
+<div class="insight"><strong>Mejor eficiencia: Maestría en Educación</strong><span class="muted">189 leads y CPL de $5.341. Es la campaña de mayor volumen y menor costo por resultado. Proteger su estabilidad y validar calidad antes de aumentar presupuesto.</span></div>
+<div class="insight"><strong>Resultados competitivos: Derecho y Análisis de Datos</strong><span class="muted">Derecho obtuvo 85 leads con CPL de $9.510; Tecnología en Análisis de Datos, 62 leads con CPL de $9.598. Priorizar revisión de contacto, calificación e inscripción.</span></div>
+<div class="insight"><strong>Campañas que requieren optimización</strong><span class="muted">Diseño Industrial ($18.057) e Ingeniería Industrial ($15.515) muestran CPL superior al promedio. Revisar propuesta de valor, creatividades, audiencia, destino y fricción del formulario.</span></div>
+<div class="insight"><strong>Contaduría: revisar estructura</strong><span class="muted">Dos campañas del mismo programa presentan CPL de $16.926 y $30.237. Auditar solapamiento, distribución de presupuesto y consistencia de anuncios antes de consolidar.</span></div>
+</div>
+<div class="card"><h3>Embudo que falta medir</h3><p class="muted">El archivo permite medir generación de leads, pero no demuestra cuántos fueron contactados, calificados, inscritos, admitidos o matriculados.</p>
+<div class="insight"><strong>Completar la trazabilidad</strong><span class="muted">Anuncio → formulario / landing → CRM → contacto → asesoría → inscripción → admisión → matrícula.</span></div>
+<div class="insight"><strong>KPIs siguientes</strong><span class="muted">Tasa de contacto, tasa de lead calificado, conversión a inscripción y matrícula, CAC por matriculado, recaudo, margen y ROAS/ROI.</span></div>
+<div class="insight"><strong>Objetivo operativo inicial</strong><span class="muted">Medir el tiempo de primer contacto y evaluar un SLA inferior a 10 minutos en horario hábil, sujeto a capacidad del equipo.</span></div>
+</div></div>
+<h2 class="section-title">Matriz DOFA</h2>
+<div class="matrix">
+<div class="card"><h3 class="tag-good">Fortalezas</h3><ul><li>Campañas diferenciadas por programa académico.</li><li>Maestría en Educación combina volumen y eficiencia.</li><li>Derecho y Análisis de Datos muestran CPL competitivo.</li></ul></div>
+<div class="card"><h3 class="tag-warn">Debilidades</h3><ul><li>No hay datos de calidad del lead ni matrícula en este archivo.</li><li>CTR de enlace agregado de 0,76%.</li><li>Dos campañas de Contaduría con eficiencia dispar.</li><li>Falta atribución completa entre pauta y matrícula.</li></ul></div>
+<div class="card"><h3 class="tag-good">Oportunidades</h3><ul><li>Integrar CRM, UTMs y analítica web.</li><li>Segmentar mensajes por motivaciones y etapa de decisión.</li><li>Usar clases muestra, Open Days y asesorías.</li><li>Diferenciar programas con evidencia verificable.</li></ul></div>
+<div class="card"><h3 class="tag-bad">Amenazas</h3><ul><li>Competencia con ofertas de becas, financiación e internacionalización.</li><li>Subasta publicitaria y competencia por audiencias.</li><li>Formularios de baja intención y cambios de calendario.</li></ul></div>
+</div>
+<h2 class="section-title">Plan de acción 30 / 60 / 90 días</h2>
+<div class="roadmap">
+<div class="card"><h3>0–30 días · Control</h3><ul><li>Auditar formularios, landing y experiencia móvil.</li><li>Validar UTMs y registro en CRM.</li><li>Revisar campañas de Contaduría y programas con CPL alto.</li><li>Medir tiempos de contacto y calidad de leads.</li></ul></div>
+<div class="card"><h3>31–60 días · Optimización</h3><ul><li>Crear tablero semanal por programa y etapa.</li><li>Probar tres líneas creativas por programa.</li><li>Construir landing y mensajes específicos.</li><li>Distribuir presupuesto según calidad, no solo volumen.</li></ul></div>
+<div class="card"><h3>61–90 días · Escalamiento</h3><ul><li>Integrar Meta Ads, GA4, Search Console y CRM.</li><li>Analizar cohortes hasta matrícula.</li><li>Asignar presupuesto según CAC y cupos disponibles.</li><li>Escalar eventos, clases muestra y asesorías.</li></ul></div>
+</div>
+<div class="foot">Fuente: archivo de reporte Meta Ads suministrado para el periodo 1–21 de diciembre de 2026. Métricas agregadas calculadas a nivel campaña para evitar duplicar filas de conjuntos, anuncios o desgloses. El alcance sumado no representa personas únicas deduplicadas. Frecuencias mostradas por campaña; no se calcula frecuencia global deduplicada. Este dashboard no contiene datos de matrícula, CAC, ROAS ni ROI.</div>
+</main>
+<script>
+const campaigns=[
+{name:"Maestría en Educación",leads:189,spend:1009492,cpl:5341.23,impressions:93428,frequency:3.2056,clicks:746,cpc:1353.21},
+{name:"Diseño Industrial",leads:45,spend:812586,cpl:18057.47,impressions:76007,frequency:2.1744,clicks:534,cpc:1521.70},
+{name:"Ingeniería Industrial",leads:65,spend:1008502,cpl:15515.42,impressions:72202,frequency:2.2579,clicks:492,cpc:2049.80},
+{name:"Negocios y Relaciones Internacionales",leads:81,spend:1000644,cpl:12353.63,impressions:67084,frequency:2.4961,clicks:518,cpc:1931.75},
+{name:"Tecnología en Análisis de Datos",leads:62,spend:595079,cpl:9598.05,impressions:52154,frequency:3.1471,clicks:338,cpc:1760.59},
+{name:"Pregrado en Derecho",leads:85,spend:808337,cpl:9509.85,impressions:49258,frequency:2.8749,clicks:501,cpc:1613.45},
+{name:"Contaduría Pública C-P",leads:21,spend:355455,cpl:16926.43,impressions:19009,frequency:2.4392,clicks:139,cpc:2557.23},
+{name:"Contaduría Pública",leads:10,spend:302373,cpl:30237.30,impressions:18374,frequency:1.5647,clicks:122,cpc:2478.47}
+];
+const money=n=>"$"+Math.round(n).toLocaleString("es-CO");
+const fmt=n=>n.toLocaleString("es-CO");
+function renderRows(){const q=document.getElementById("search").value.toLowerCase();const sort=document.getElementById("sort").value;const rows=campaigns.filter(c=>c.name.toLowerCase().includes(q)).sort((a,b)=>sort==="cpl"?a.cpl-b.cpl:sort==="spend"?b.spend-a.spend:sort==="clicks"?b.clicks-a.clicks:b.leads-a.leads);document.getElementById("campaignRows").innerHTML=rows.map(c=>`<tr><td>${c.name}</td><td>${c.leads}</td><td>${money(c.spend)}</td><td><span class="pill">${money(c.cpl)}</span></td><td>${fmt(c.impressions)}</td><td>${c.frequency.toFixed(2).replace(".",",")}</td><td>${c.clicks}</td><td>${money(c.cpc)}</td></tr>`).join("")}
+document.getElementById("search").addEventListener("input",renderRows);document.getElementById("sort").addEventListener("change",renderRows);renderRows();
+if(window.Chart){const labels=campaigns.map(c=>c.name);new Chart(document.getElementById("leadsChart"),{type:"bar",data:{labels,datasets:[{label:"Leads",data:campaigns.map(c=>c.leads),backgroundColor:"#3867e8",borderRadius:5}]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:"#edf0f5"}},y:{grid:{display:false}}}}});new Chart(document.getElementById("cplChart"),{type:"bar",data:{labels,datasets:[{label:"CPL (COP)",data:campaigns.map(c=>c.cpl),backgroundColor:campaigns.map(c=>c.cpl<=10560?"#12a594":"#e7a33e"),borderRadius:5}]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>money(ctx.raw)}}},scales:{x:{beginAtZero:true,grid:{color:"#edf0f5"},ticks:{callback:v=>"$"+(v/1000).toFixed(0)+" mil"}},y:{grid:{display:false}}}}})}
+</script></body></html>
